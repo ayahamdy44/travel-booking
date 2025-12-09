@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Booking - Travel Agency</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f0f8ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #00aaff;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #00aaff;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, select {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    input[type="submit"] {
+      background-color: #00aaff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    input[type="submit"]:hover {
+      background-color: #0088cc;
+    }
+    footer {
+      text-align: center;
+      margin: 20px 0;
+      color: #555;
+    }
+    .icon {
+      margin-right: 5px;
+    }
+    .confirmation {
+      background-color: #e0ffe0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+      color: #006600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Book Your Trip With Us ✈️</h1>
+</header>
+
+<main>
+  <h2>Booking Form</h2>
+  <form id="bookingForm">
+    <label for="name">👤 Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+    <label for="email">📧 Email:</label>
+    <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+
+    <label for="phone">📞 Phone Number:</label>
+<input type="tel" id="phone" name="phone" placeholder="+20 123456789" pattern="\+\d{1,3} \d{6,12}" required>
+
+    <label for="destination">🗺️ Destination:</label>
+    <select id="destination" name="destination" required>
+      <option value="">Where to?</option>
+      <option value="Dubai">Dubai</option>
+      <option value="Turkey">Turkey</option>
+      <option value="Norway">Norway</option>
+      <option value="Thailand">Thailand</option>
+      <option value="Maldives">Maldives</option>
+      <option value="Paris">Paris</option>
+    </select>
+
+    <label for="people">👥 Number of People:</label>
+    <input type="number" id="people" name="people" min="1" placeholder="1" required>
+
+    <label for="date">📅 Trip Date:</label>
+    <input type="date" id="date" name="date" required>
+
+    <label for="ticket">🎫 Ticket Type:</label>
+    <select id="ticket" name="ticket" required>
+      <option value="">Choose ticket type</option>
+      <option value="Economy">Economy</option>
+      <option value="Business">Business</option>
+      <option value="First Class">First Class</option>
+    </select>
+
+    <label for="payment">💳 Payment Method:</label>
+    <select id="payment" name="payment" required>
+      <option value="">Choose payment method</option>
+      <option value="Credit Card">Credit Card</option>
+      <option value="Bank Transfer">Bank Transfer</option>
+    </select>
+
+    <input type="submit" value="Book Now">
+  </form>
+
+  <div id="confirmation" class="confirmation" style="display:none;"></div>
+</main>
+
+<footer>
+  All Rights Reserved © Travel Agency
+</footer>
+
+<script>
+  const form = document.getElementById('bookingForm');
+  const confirmation = document.getElementById('confirmation');
+
+  function generateBookingNumber() {
+    return 'TRV' + Math.floor(Math.random() * 1000000);
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const bookingNumber = generateBookingNumber();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const destination = document.getElementById('destination').value;
+    const people = document.getElementById('people').value;
+    const date = document.getElementById('date').value;
+    const ticket = document.getElementById('ticket').value;
+    const payment = document.getElementById('payment').value;
+
+    confirmation.style.display = 'block';
+    confirmation.innerHTML = `
+      <h3>✅ Booking Confirmed!</h3>
+      <p>Booking Number: <strong>${bookingNumber}</strong></p>
+      <p>Name: ${name}</p>
+      <p>Email: ${email}</p>
+      <p>Phone: ${phone}</p>
+      <p>Destination: ${destination}</p>
+      <p>Number of People: ${people}</p>
+      <p>Trip Date: ${date}</p>
+      <p>Ticket Type: ${ticket}</p>
+      <p>Payment Method: ${payment}</p>
+    `;
+
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
